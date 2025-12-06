@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import TripCard from '../pages/components/tripCard';
+import TripCard from '../src/app/components/tripCard';
 
 describe('TripCard', () => {
   const trip = {

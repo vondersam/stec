@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import NavBar from '../pages/components/navBar';
+import NavBar from '../src/app/components/navBar';
 
 const slugs = ['how', 'what', 'why'];
 
