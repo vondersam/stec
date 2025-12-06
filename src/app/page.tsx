@@ -8,6 +8,7 @@ export default function Home() {
   const [routes, setRoutes] = useState();
   return (
     <>
+      <h1 className="mb-4">Stockholm Transport Emissions Calculator</h1>
       <Search setRoutes={setRoutes} />
       <TripList routes={routes} />
     </>

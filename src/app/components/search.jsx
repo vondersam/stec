@@ -1,11 +1,11 @@
-'use client';
-import { useState } from 'react';
-import Button from 'react-bootstrap/Button';
-import Col from 'react-bootstrap/Col';
-import Form from 'react-bootstrap/Form';
-import Row from 'react-bootstrap/Row';
+"use client";
+import { useState } from "react";
+import Button from "react-bootstrap/Button";
+import Col from "react-bootstrap/Col";
+import Form from "react-bootstrap/Form";
+import Row from "react-bootstrap/Row";
 
-import SearchField from './searchField';
+import SearchField from "./searchField";
 
 export default function Search({ setRoutes }) {
   const [fromStops, setFromStops] = useState([]);
@@ -15,15 +15,30 @@ export default function Search({ setRoutes }) {
   const [isLoading, setIsLoading] = useState(false);
 
   async function getRoutes() {
+    if (!fromStop || !toStop) return;
+
     setIsLoading(true);
-    const originExtId = fromStop.SiteId;
-    const destExtId = toStop.SiteId;
-    const response = await fetch(
-      `/api/routes?originExtId=${originExtId}&destExtId=${destExtId}`
-    );
-    const data = await response.json();
-    setRoutes(data);
-    setIsLoading(false);
+    try {
+      const params = new URLSearchParams({
+        originId: fromStop.id ?? fromStop.SiteId ?? "",
+        destId: toStop.id ?? toStop.SiteId ?? "",
+      });
+
+      if (fromStop.Lon && fromStop.Lat) {
+        params.set("originLon", String(fromStop.Lon));
+        params.set("originLat", String(fromStop.Lat));
+      }
+      if (toStop.Lon && toStop.Lat) {
+        params.set("destLon", String(toStop.Lon));
+        params.set("destLat", String(toStop.Lat));
+      }
+
+      const response = await fetch(`/api/routes?${params.toString()}`);
+      const data = await response.json();
+      setRoutes(data);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -54,7 +69,7 @@ export default function Search({ setRoutes }) {
             disabled={isLoading}
             onClick={!isLoading ? getRoutes : null}
           >
-            {isLoading ? 'Loading…' : 'Search'}
+            {isLoading ? "Loading…" : "Search"}
           </Button>
         </Col>
       </Row>

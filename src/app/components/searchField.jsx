@@ -1,9 +1,9 @@
-'use client';
-import { useState } from 'react';
+"use client";
+import { useState } from "react";
 
-import CloseButton from 'react-bootstrap/CloseButton';
-import Form from 'react-bootstrap/Form';
-import { AsyncTypeahead } from 'react-bootstrap-typeahead';
+import CloseButton from "react-bootstrap/CloseButton";
+import Form from "react-bootstrap/Form";
+import { AsyncTypeahead } from "react-bootstrap-typeahead";
 
 export default function SearchField({ label, stops, setStops, setStop }) {
   const [isLoading, setIsLoading] = useState(false);
@@ -18,10 +18,27 @@ export default function SearchField({ label, stops, setStops, setStop }) {
         labelKey={(stop) => `${stop.Name}`}
         onSearch={async (query) => {
           setIsLoading(true);
-          const response = await fetch(`/api/stops?name=${query}`);
-          const data = await response.json();
-          setStops(data.data);
-          setIsLoading(false);
+          try {
+            const response = await fetch(`/api/stops?name=${query}`);
+            if (!response.ok) {
+              const body = await response.text();
+              setStops([]);
+              return;
+            }
+
+            const body = await response.text();
+            if (!body) {
+              setStops([]);
+              return;
+            }
+
+            const parsed = JSON.parse(body);
+            setStops(parsed.data ?? []);
+          } catch (err) {
+            setStops([]);
+          } finally {
+            setIsLoading(false);
+          }
         }}
         onChange={(selected) => {
           setStop(selected[0]);
