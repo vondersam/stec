@@ -13,7 +13,9 @@ export default function unifyTripInfo(tripInfo) {
     unifiedTripInfo.totaldistance += tripSection.distanceKm;
     unifiedTripInfo.totalEmissions += tripSection.emissions;
   }
-  const finalDestination = tripInfo[tripInfo.length - 1].destination;
-  unifiedTripInfo.stations.push(finalDestination);
+  if (tripInfo.length > 0) {
+    const finalDestination = tripInfo[tripInfo.length - 1].destination;
+    unifiedTripInfo.stations.push(finalDestination);
+  }
   return unifiedTripInfo;
 }

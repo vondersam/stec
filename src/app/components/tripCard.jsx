@@ -14,12 +14,13 @@ export default function TripCard({ trip }) {
   const info = getTripInfo(trip);
   const unifiedInfo = unifyTripInfo(info);
   const [open, setOpen] = useState(false);
+  const duration = trip.tripDuration ?? trip.duration;
   return (
     <Card className="m-1">
       <div className="row no-gutters">
         <div className="col-md-8">
           <Card.Body>
-            <Card.Title>{formatDuration(trip.duration)}</Card.Title>
+            <Card.Title>{formatDuration(duration)}</Card.Title>
             <Card.Subtitle className="mb-2 text-muted">
               {unifiedInfo.stations.join(' > ')}
             </Card.Subtitle>
